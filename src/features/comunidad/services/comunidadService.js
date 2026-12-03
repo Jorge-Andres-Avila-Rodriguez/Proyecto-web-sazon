@@ -1,5 +1,6 @@
-
 import axiosClient from '@/core/api/axiosClient'
+import { VALORACIONES_COMUNIDAD } from './comunidad'
+import { formatearResumen } from '../utils/formatearResumen'
 
 export const comunidadService = {
   async getPublicaciones(params = {}) {
@@ -12,6 +13,32 @@ export const comunidadService = {
     }
   },
 
+  async obtenerPromedioReceta(idReceta) {
+    const idNum = Number(idReceta)
+
+    try {
+      const response = await axiosClient.get('/calificaciones', {
+        params: { id_receta: idNum },
+      })
+
+      const registros = Array.isArray(response.data) ? response.data : []
+      const filtrados = registros.filter(
+        (item) => Number(item.id_receta ?? item.idReceta) === idNum,
+      )
+
+      if (filtrados.length > 0) {
+        return formatearResumen(filtrados)
+      }
+    } catch {
+      // Si el endpoint no responde, se usa la semilla local como respaldo
+    }
+
+    const valoracionesSemilla = VALORACIONES_COMUNIDAD.filter(
+      (v) => v.idReceta === idNum,
+    )
+    return formatearResumen(valoracionesSemilla)
+  },
+
   async registrarCalificacion(datos) {
     try {
       const response = await axiosClient.post('/calificaciones', datos)
@@ -20,5 +47,14 @@ export const comunidadService = {
       console.error('Error registrando calificación', error)
       throw error
     }
+  },
+
+  async enviarCalificacion({ idReceta, idUsuario, puntuacion }) {
+    return this.registrarCalificacion({
+      puntuacion,
+      fecha_calificacion: Math.floor(Date.now() / 1000),
+      id_usuario: Number(idUsuario),
+      id_receta: Number(idReceta),
+    })
   },
 }
