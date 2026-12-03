@@ -16,14 +16,21 @@ export const USUARIOS_COMUNIDAD = [
   { id: 3, nombre: 'Mariana Morales', ubicacion: 'Bogotá · Creadora', iniciales: 'MM' },
   { id: 4, nombre: 'Felipe Arias', ubicacion: 'Ibagué · Asesor Culinario', iniciales: 'FA' },
   { id: 5, nombre: 'Ana Gómez', ubicacion: 'Bucaramanga · Chef Nivel 2', iniciales: 'AG' },
+  // Extensión G6-CAL-F03 (al final, siguiendo secuencia)
+  { id: 6, nombre: 'Jorge Ávila', ubicacion: 'Medellín · Chef Nivel 2', iniciales: 'JA' },
+  { id: 7, nombre: 'Laura Valencia', ubicacion: 'Pereira · Hogar Chef', iniciales: 'LV' },
 ]
 
 export const VALORACIONES_COMUNIDAD = [
+  // Registros base (IDs 1 al 5 conservados intactos)
   { id: 1, idReceta: 128, idUsuario: 1, calificacion: 5 },
   { id: 2, idReceta: 128, idUsuario: 2, calificacion: 5 },
   { id: 3, idReceta: 128, idUsuario: 3, calificacion: 5 },
   { id: 4, idReceta: 128, idUsuario: 4, calificacion: 4 },
   { id: 5, idReceta: 128, idUsuario: 5, calificacion: 4 },
+  // Extensión G6-CAL-F03 (al final, con llaves foráneas válidas)
+  { id: 6, idReceta: 128, idUsuario: 6, calificacion: 5 },
+  { id: 7, idReceta: 128, idUsuario: 7, calificacion: 4 },
 ]
 
 export const RESENAS_COMUNIDAD = [
