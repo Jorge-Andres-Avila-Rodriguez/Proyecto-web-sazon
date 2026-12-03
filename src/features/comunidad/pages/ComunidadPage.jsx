@@ -18,7 +18,14 @@ function ComunidadPage() {
       <article className={styles.placeholderCard}>
         <h2>Pasta Penne Doria con Rodajas Ranchera Zenú</h2>
         <ResumenEstrellas resumen={resumen} />
+        
+        <CalificadorEstrellas
+        onCalificar={(calificacion) => {
+          console.log('Calificación seleccionada:', calificacion)
+          }}
+        />
       </article>
+      
     </section>
   )
 }
