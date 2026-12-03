@@ -1,18 +1,48 @@
 
+import formatearResumen from '../utils/formatearResumen'
 import styles from './ResumenEstrellas.module.css'
 
-const ResumenEstrellas = ({ resumen }) => {
-  const { promedio, total, distribucion } = resumen
+const ResumenEstrellas = ({ resumen, cargando = false, error = null }) => {
+  if (cargando) {
+    return (
+      <section
+        className={`comunidad-estrellas-resumen ${styles.resumen}`}
+        aria-live="polite"
+      >
+        <p>Cargando valoraciones...</p>
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section
+        className={`comunidad-estrellas-resumen ${styles.resumen}`}
+        role="alert"
+      >
+        <p>{error}</p>
+      </section>
+    )
+  }
+
+  const { promedio = 0, total = 0, distribucion = {} } = resumen || {}
+  const textoResumen = formatearResumen(promedio, total)
 
   return (
-    <section className={styles.resumen}>
+    <section
+      className={`comunidad-estrellas-resumen ${styles.resumen}`}
+      aria-label={`Promedio ${promedio.toFixed(1)} de 5 estrellas`}
+    >
       <div className={styles.promedio}>
         <strong>{promedio.toFixed(1)}</strong>
-        <div className={styles.estrellas} aria-label={`${promedio} de 5 estrellas`}>
+        <div className={styles.estrellas} aria-hidden="true">
           {'★'.repeat(Math.round(promedio))}
           {'☆'.repeat(5 - Math.round(promedio))}
         </div>
-        <span>{total} valoraciones</span>
+        <meter min="0" max="5" value={promedio} aria-label={`${promedio} de 5`}>
+          {promedio} de 5
+        </meter>
+        <span>{textoResumen}</span>
       </div>
 
       <div className={styles.distribucion}>
