@@ -6,11 +6,14 @@ function CalificadorEstrellas({ onCalificar, enviando = false }) {
   const [seleccion, setSeleccion] = useState(0)
 
   const enviarCalificacion = async () => {
-    if (seleccion === 0 || enviando) return
+  if (seleccion === 0 || enviando) return
 
-    await onCalificar(seleccion)
+  const registrada = await onCalificar(seleccion)
+
+  if (registrada) {
     setSeleccion(0)
   }
+}
 
   return (
     <section className={styles.calificador}>
