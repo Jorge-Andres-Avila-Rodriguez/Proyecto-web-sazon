@@ -1,20 +1,21 @@
 
 import styles from './ComunidadPage.module.css'
 import ResumenEstrellas from '../components/ResumenEstrellas'
-import { usePromedioReceta } from '../hooks/usePromedioReceta'
 import CalificadorEstrellas from '../components/CalificadorEstrellas'
+import { usePromedioReceta } from '../hooks/usePromedioReceta'
 import { useCalificar } from '../hooks/useCalificar'
 
 function ComunidadPage() {
   const resumen = usePromedioReceta(128)
+
   const {
-  calificar,
-  enviando,
-  error,
-  mensaje,
-} = useCalificar(async (calificacion) => {
-  console.log('Calificación seleccionada:', calificacion)
-})
+    calificar,
+    enviando,
+    error,
+    mensaje,
+  } = useCalificar(async (calificacion) => {
+    console.log('Calificación seleccionada:', calificacion)
+  })
 
   return (
     <section className={styles.module}>
@@ -26,15 +27,17 @@ function ComunidadPage() {
 
       <article className={styles.placeholderCard}>
         <h2>Pasta Penne Doria con Rodajas Ranchera Zenú</h2>
+
         <ResumenEstrellas resumen={resumen} />
-        
+
         <CalificadorEstrellas
-        onCalificar={(calificacion) => {
-          console.log('Calificación seleccionada:', calificacion)
-          }}
+          onCalificar={calificar}
         />
+
+        {enviando && <p>Enviando calificación...</p>}
+        {error && <p role="alert">{error}</p>}
+        {mensaje && <p role="status">{mensaje}</p>}
       </article>
-      
     </section>
   )
 }
