@@ -3,6 +3,7 @@ import styles from './ComunidadPage.module.css'
 import ResumenEstrellas from '../components/ResumenEstrellas'
 import { usePromedioReceta } from '../hooks/usePromedioReceta'
 import CalificadorEstrellas from '../components/CalificadorEstrellas'
+import { useCalificar } from '../hooks/useCalificar'
 
 function ComunidadPage() {
   const resumen = usePromedioReceta(128)
