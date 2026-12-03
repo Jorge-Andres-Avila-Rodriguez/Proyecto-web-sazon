@@ -1,0 +1,79 @@
+
+.calificador {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px;
+  margin-top: 24px;
+  background-color: #f7f4ec;
+  border: 1px solid #e9e8d7;
+  border-radius: 16px;
+}
+
+.calificador h3 {
+  margin: 0;
+  color: #241911;
+  font-size: 20px;
+}
+
+.estrellas {
+  display: flex;
+  gap: 8px;
+}
+
+.estrellas button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #d6cfc0;
+  font-size: 36px;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.estrellas button:hover {
+  transform: scale(1.15);
+}
+
+.estrellas button.seleccionada {
+  color: #e09f1f;
+}
+
+.estrellas button:focus-visible {
+  outline: 2px solid #1b5e3a;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.acciones button {
+  padding: 10px 20px;
+  border: 1px solid #1b5e3a;
+  border-radius: 8px;
+  background-color: #1b5e3a;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acciones button:first-child {
+  background-color: transparent;
+  color: #1b5e3a;
+}
+
+.acciones button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .calificador {
+    padding: 18px;
+  }
+}
