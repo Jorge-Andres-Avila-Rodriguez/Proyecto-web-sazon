@@ -1,0 +1,72 @@
+
+.resumen {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 32px;
+  padding: 24px;
+  background-color: #f7f4ec;
+  border-radius: 16px;
+  border: 1px solid #e9e8d7;
+}
+
+.promedio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.promedio strong {
+  font-size: 48px;
+  color: #1b5e3a;
+  line-height: 1;
+}
+
+.estrellas {
+  color: #e09f1f;
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.promedio span {
+  color: #625d53;
+  font-size: 14px;
+}
+
+.distribucion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 45px 1fr 25px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #241911;
+}
+
+.barra {
+  height: 10px;
+  overflow: hidden;
+  background-color: #d6cfc0;
+  border-radius: 20px;
+}
+
+.barra div {
+  height: 100%;
+  background-color: #1b5e3a;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 600px) {
+  .resumen {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
