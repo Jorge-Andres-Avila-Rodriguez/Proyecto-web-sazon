@@ -1,4 +1,4 @@
-
+import { useParams } from 'react-router-dom'
 import styles from './ComunidadPage.module.css'
 import ResumenEstrellas from '../components/ResumenEstrellas'
 import CalificadorEstrellas from '../components/CalificadorEstrellas'
@@ -7,31 +7,37 @@ import { useCalificar } from '../hooks/useCalificar'
 import { comunidadService } from '../services/comunidadService'
 
 function ComunidadPage() {
-  const resumen = usePromedioReceta(128)
+  const { id } = useParams()
+  const idReceta = Number(id) || 128
 
   const {
-  calificar,
-  enviando,
-  error,
-  mensaje,
-} = useCalificar(async (calificacion) => {
-  const sesion = JSON.parse(
-    localStorage.getItem('sazon_sesion_activa') || 'null'
-  )
+    resumen,
+    cargando: cargandoResumen,
+    error: errorResumen,
+    aplicarCalificacionOptimista,
+    recargar,
+  } = usePromedioReceta(idReceta)
 
-  const idUsuario = Number(sesion?.id)
+  const { calificar, enviando, error, mensaje } = useCalificar(async (calificacion) => {
+    const sesion = JSON.parse(localStorage.getItem('sazon_sesion_activa') || 'null')
+    const idUsuario = Number(sesion?.id)
 
-  if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
-    throw new Error('No se encontró un usuario autenticado válido.')
-  }
+    if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
+      throw new Error('No se encontró un usuario autenticado válido.')
+    }
 
-  return await comunidadService.registrarCalificacion({
-    puntuacion: calificacion,
-    fecha_calificacion: Math.floor(Date.now() / 1000),
-    id_usuario: idUsuario,
-    id_receta: 128,
+    aplicarCalificacionOptimista(calificacion)
+
+    const resultado = await comunidadService.registrarCalificacion({
+      puntuacion: calificacion,
+      fecha_calificacion: Math.floor(Date.now() / 1000),
+      id_usuario: idUsuario,
+      id_receta: idReceta,
+    })
+
+    await recargar()
+    return resultado
   })
-})
 
   return (
     <section className={styles.module}>
@@ -44,11 +50,13 @@ function ComunidadPage() {
       <article className={styles.placeholderCard}>
         <h2>Pasta Penne Doria con Rodajas Ranchera Zenú</h2>
 
-        <ResumenEstrellas resumen={resumen} />
-
-        <CalificadorEstrellas
-          onCalificar={calificar}
+        <ResumenEstrellas
+          resumen={resumen}
+          cargando={cargandoResumen}
+          error={errorResumen}
         />
+
+        <CalificadorEstrellas onCalificar={calificar} enviando={enviando} />
 
         {enviando && <p>Enviando calificación...</p>}
         {error && <p role="alert">{error}</p>}
