@@ -4,6 +4,7 @@ import ResumenEstrellas from '../components/ResumenEstrellas'
 import CalificadorEstrellas from '../components/CalificadorEstrellas'
 import { usePromedioReceta } from '../hooks/usePromedioReceta'
 import { useCalificar } from '../hooks/useCalificar'
+import { comunidadService } from '../services/comunidadService'
 
 function ComunidadPage() {
   const resumen = usePromedioReceta(128)
