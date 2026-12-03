@@ -20,4 +20,15 @@ export const comunidadService = {
       throw error
     }
   },
+
+
+  async registrarCalificacion(datos) {
+  try {
+    const response = await axiosClient.post('/calificaciones', datos)
+    return response.data
+  } catch (error) {
+    console.error('Error registrando calificación', error)
+    throw error
+  }
+},
 }
