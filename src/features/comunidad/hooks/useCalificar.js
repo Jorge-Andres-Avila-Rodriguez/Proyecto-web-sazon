@@ -1,10 +1,17 @@
-
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 export const useCalificar = (onCalificacionRegistrada) => {
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState('')
   const [mensaje, setMensaje] = useState('')
+  const montadoRef = useRef(true)
+
+  useEffect(() => {
+    montadoRef.current = true
+    return () => {
+      montadoRef.current = false
+    }
+  }, [])
 
   const calificar = async (calificacion) => {
     if (!Number.isInteger(calificacion) || calificacion < 1 || calificacion > 5) {
@@ -23,13 +30,19 @@ export const useCalificar = (onCalificacionRegistrada) => {
 
       await onCalificacionRegistrada(calificacion)
 
-      setMensaje('Calificación procesada correctamente.')
+      if (montadoRef.current) {
+        setMensaje('Calificación procesada correctamente.')
+      }
       return true
-    } catch (error) {
-      setError(error.message || 'No fue posible registrar la calificación.')
+    } catch (err) {
+      if (montadoRef.current) {
+        setError(err.message || 'No fue posible registrar la calificación.')
+      }
       return false
     } finally {
-      setEnviando(false)
+      if (montadoRef.current) {
+        setEnviando(false)
+      }
     }
   }
 
