@@ -1,5 +1,3 @@
-
-import formatearResumen from '../utils/formatearResumen'
 import styles from './ResumenEstrellas.module.css'
 
 const ResumenEstrellas = ({ resumen, cargando = false, error = null }) => {
@@ -25,8 +23,15 @@ const ResumenEstrellas = ({ resumen, cargando = false, error = null }) => {
     )
   }
 
-  const { promedio = 0, total = 0, distribucion = {} } = resumen || {}
-  const textoResumen = formatearResumen(promedio, total)
+  const {
+    promedio = 0,
+    total = 0,
+    distribucion = {},
+    texto,
+  } = resumen || {}
+
+  const textoResumen =
+    texto || `${promedio.toFixed(1)} · ${total} ${total === 1 ? 'valoración' : 'valoraciones'}`
 
   return (
     <section
