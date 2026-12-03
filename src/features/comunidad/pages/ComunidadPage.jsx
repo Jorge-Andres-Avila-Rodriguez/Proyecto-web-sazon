@@ -7,6 +7,14 @@ import { useCalificar } from '../hooks/useCalificar'
 
 function ComunidadPage() {
   const resumen = usePromedioReceta(128)
+  const {
+  calificar,
+  enviando,
+  error,
+  mensaje,
+} = useCalificar(async (calificacion) => {
+  console.log('Calificación seleccionada:', calificacion)
+})
 
   return (
     <section className={styles.module}>
