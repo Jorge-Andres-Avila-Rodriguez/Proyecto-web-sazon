@@ -8,8 +8,8 @@ const RECURSO_FAVORITOS = '/favoritos'
 // La sesión demo no trae id de usuario: se asocia al usuario semilla 1.
 const ID_USUARIO_DEMO = '1'
 
-// Espera simulada en modo local para que la UI muestre su estado "pendiente".
-const LATENCIA_LOCAL_MS = 350
+// Espera simulada en modo local para que la UI muestre su estado "pendiente" (0 en pruebas).
+const LATENCIA_LOCAL_MS = import.meta.env.MODE === 'test' ? 0 : 350
 
 // Mientras no exista VITE_API_URL los favoritos viven en memoria: idUsuario -> Set de idReceta.
 const favoritosLocales = new Map()
@@ -43,6 +43,24 @@ const favoritosDe = (idUsuario) => {
 }
 
 const zonaFavoritos = {
+  /** HU 6.3.3: IDs de todas las recetas guardadas por el usuario de la sesión. */
+  async listarFavoritos() {
+    const idUsuario = obtenerIdUsuarioActual()
+
+    if (usaModoLocal()) {
+      await esperar(LATENCIA_LOCAL_MS)
+      return [...favoritosDe(idUsuario)]
+    }
+
+    try {
+      const { data } = await axiosClient.get(RECURSO_FAVORITOS, { params: { idUsuario } })
+      return data.map((registro) => String(registro.idReceta))
+    } catch (error) {
+      console.error('Error consultando favoritos', error)
+      throw error
+    }
+  },
+
   /** Indica si la receta está guardada por el usuario de la sesión. */
   async esFavorito(idReceta) {
     const idUsuario = obtenerIdUsuarioActual()
@@ -96,6 +114,11 @@ const zonaFavoritos = {
       throw error
     }
   },
+}
+
+/** Solo para pruebas: deja vacíos los favoritos en memoria. */
+export function reiniciarFavoritosLocales() {
+  favoritosLocales.clear()
 }
 
 // ===== FIN ZONA G6-FAV =====
