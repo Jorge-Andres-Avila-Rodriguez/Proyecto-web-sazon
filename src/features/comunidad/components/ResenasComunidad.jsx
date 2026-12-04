@@ -14,6 +14,7 @@ const inicialesDe = (nombre = '') =>
 function ResenasComunidad({ resenasIniciales, usuariosSemilla, usuarioActual }) {
   const [resenas, setResenas] = useState(resenasIniciales)
   const [comentario, setComentario] = useState('')
+  const [consejo, setConsejo] = useState('')
   const [fotoNombre, setFotoNombre] = useState('')
   const [fotoPreview, setFotoPreview] = useState('')
   const [estado, setEstado] = useState('')
@@ -50,6 +51,7 @@ function ResenasComunidad({ resenasIniciales, usuariosSemilla, usuarioActual }) 
         calificacion: 5,
         fecha: 'Ahora',
         comentario: comentario.trim(),
+        consejo: consejo.trim(),
         conFoto: Boolean(fotoNombre),
         fotoNombre,
         fotoPreview,
@@ -60,6 +62,7 @@ function ResenasComunidad({ resenasIniciales, usuariosSemilla, usuarioActual }) 
     ])
     event.currentTarget.reset()
     setComentario('')
+    setConsejo('')
     setFotoNombre('')
     setFotoPreview('')
     setEstado('Reseña agregada a esta vista. La publicación no se guarda en el servidor.')
@@ -84,6 +87,14 @@ function ResenasComunidad({ resenasIniciales, usuariosSemilla, usuarioActual }) 
           placeholder="Cuéntanos cómo te quedó la salsa o qué ingrediente ajustaste..."
           maxLength={500}
           required
+        />
+        <label htmlFor="nuevo-truco">Tu truco (opcional)</label>
+        <textarea
+          id="nuevo-truco"
+          value={consejo}
+          onChange={(event) => setConsejo(event.target.value)}
+          placeholder="Ej.: reserva un poco del agua de cocción para la salsa..."
+          maxLength={200}
         />
         <div className={styles.formActions}>
           <label className={styles.uploadButton} htmlFor="foto-resena">
@@ -137,7 +148,11 @@ function ResenasComunidad({ resenasIniciales, usuariosSemilla, usuarioActual }) 
               </header>
 
               <p>{resena.comentario}</p>
-              {resena.consejo && <p className={styles.tip}>{resena.consejo}</p>}
+              {resena.consejo && (
+                <p className={styles.tip}>
+                  Truco: {resena.consejo.replace(/^truco:\s*/i, '')}
+                </p>
+              )}
               {resena.conFoto && (
                 <img
                   className={styles.reviewPhoto}
