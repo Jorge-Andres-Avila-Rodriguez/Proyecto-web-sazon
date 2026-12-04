@@ -62,7 +62,7 @@ function ComunidadPage() {
 
   return (
     <section className={styles.module}>
-      {/* 1. Receta destacada: contexto e información rápida antes de valorar. */}
+      
       <nav className={styles.breadcrumbs} aria-label="Ruta de navegación">
         <span>Recetas</span>
         <span aria-hidden="true">›</span>
@@ -104,7 +104,7 @@ function ComunidadPage() {
         </div>
       </article>
 
-      {/* 2. Componentes de las HU 6.1.1 y 6.1.2, en paneles paralelos. */}
+      
       <div className={styles.ratingGrid}>
         <section className={styles.panel} aria-labelledby="resumen-titulo">
           <div className={styles.panelHeading}>
@@ -152,14 +152,14 @@ function ComunidadPage() {
         </section>
       </div>
 
-      {/* 3. Reseñas existentes y formulario visual para aportar una experiencia. */}
+    
       <ResenasComunidad
         resenasIniciales={RESENAS_COMUNIDAD}
         usuariosSemilla={USUARIOS_COMUNIDAD}
         usuarioActual={usuarioSeleccionado}
       />
 
-      {/* 4. Semilla visible y comprobación de las llaves foráneas de HU 6.1.3. */}
+     
       <SemillaComunidad
         valoraciones={VALORACIONES_COMUNIDAD}
         recetas={RECETAS_COMUNIDAD}
