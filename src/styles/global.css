@@ -4,6 +4,7 @@
 
 /* 1. Importación de Tipografías Oficiales (Google Fonts) */
 @import url('https://googleapis.com');
+@import './themes/dark-theme.css';
 
 /* 2. Variables CSS (:root) - Kit de Marca Sazón */
 :root {
