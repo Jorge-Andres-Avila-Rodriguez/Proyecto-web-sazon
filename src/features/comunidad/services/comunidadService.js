@@ -30,7 +30,7 @@ export const comunidadService = {
         return formatearResumen(filtrados)
       }
     } catch {
-      // Si el endpoint no responde, se usa la semilla local como respaldo
+     
     }
 
     const valoracionesSemilla = VALORACIONES_COMUNIDAD.filter(
@@ -53,7 +53,7 @@ export const comunidadService = {
     return this.registrarCalificacion({
       puntuacion,
       fecha_calificacion: Math.floor(Date.now() / 1000),
-      id_usuario: Number(idUsuario),
+      id_usuario: idUsuario,
       id_receta: Number(idReceta),
     })
   },
