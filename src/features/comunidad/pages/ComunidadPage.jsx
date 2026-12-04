@@ -15,23 +15,61 @@ import {
   USUARIOS_COMUNIDAD,
   VALORACIONES_COMUNIDAD,
 } from '../services/comunidad'
-import SelectorUsuario from '../users/SelectorUsuario'
-import { useUsuariosComunidad } from '../users/useUsuariosComunidad'
+
+const normalizarIdUsuario = (valor) => {
+  if (typeof valor === 'number') {
+    return Number.isSafeInteger(valor) && valor > 0 ? valor : null
+  }
+
+  if (typeof valor !== 'string' || !valor.trim()) return null
+  const id = valor.trim()
+
+  if (/^\d+$/.test(id)) {
+    const numerico = Number(id)
+    return Number.isSafeInteger(numerico) && numerico > 0 ? numerico : null
+  }
+
+  return id
+}
+
+const leerUsuarioGuardado = (clave) => {
+  const valor = localStorage.getItem(clave)
+  if (!valor) return null
+
+  try {
+    const usuario = JSON.parse(valor)
+    return usuario && typeof usuario === 'object' && !Array.isArray(usuario)
+      ? usuario
+      : null
+  } catch {
+    return null
+  }
+}
+
+const obtenerUsuarioCalificador = () => {
+  const candidatos = ['sazon_sesion_activa', 'sazon.user']
+    .map(leerUsuarioGuardado)
+    .filter(Boolean)
+  const usuario =
+    candidatos.find((candidato) =>
+      normalizarIdUsuario(candidato.id ?? candidato.id_usuario),
+    ) || candidatos[0]
+  const id = normalizarIdUsuario(usuario?.id ?? usuario?.id_usuario)
+
+  return {
+    id: id ?? 1,
+    nombre: usuario?.nombre || usuario?.name || usuario?.username || 'Invitado Sazón',
+    esDemo: id === null,
+  }
+}
 
 function ComunidadPage() {
   const { id } = useParams()
   const idReceta = Number(id) || RECETAS_COMUNIDAD[0].id
   const receta =
     RECETAS_COMUNIDAD.find((item) => item.id === idReceta) || RECETAS_COMUNIDAD[0]
-  const [idUsuarioSeleccionado, setIdUsuarioSeleccionado] = useState('')
   const [guardada, setGuardada] = useState(false)
-
-  const {
-    usuarios,
-    cargando: cargandoUsuarios,
-    error: errorUsuarios,
-    reintentar: reintentarUsuarios,
-  } = useUsuariosComunidad()
+  const [usuarioActual] = useState(obtenerUsuarioCalificador)
 
   const {
     resumen,
@@ -41,23 +79,20 @@ function ComunidadPage() {
     recargar,
   } = usePromedioReceta(idReceta)
 
-  const usuarioSeleccionado = usuarios.find(
-    (usuario) => String(usuario.id) === idUsuarioSeleccionado,
-  )
-
   const { calificar, enviando, error, mensaje } = useCalificar(async (calificacion) => {
-    if (!usuarioSeleccionado) {
-      throw new Error('Selecciona tu usuario antes de enviar la calificación.')
-    }
-
     aplicarCalificacionOptimista(calificacion)
-    const resultado = await comunidadService.enviarCalificacion({
-      idReceta,
-      idUsuario: usuarioSeleccionado.id,
-      puntuacion: calificacion,
-    })
-    await recargar()
-    return resultado
+    try {
+      const resultado = await comunidadService.enviarCalificacion({
+        idReceta,
+        idUsuario: usuarioActual.id,
+        puntuacion: calificacion,
+      })
+      await recargar()
+      return resultado
+    } catch (errorRegistro) {
+      await recargar()
+      throw errorRegistro
+    }
   })
 
   return (
@@ -136,14 +171,11 @@ function ComunidadPage() {
             Pasa el cursor para previsualizar y haz clic para elegir de 1 a 5 estrellas.
           </p>
 
-          <SelectorUsuario
-            usuarios={usuarios}
-            cargando={cargandoUsuarios}
-            error={errorUsuarios}
-            reintentar={reintentarUsuarios}
-            valor={idUsuarioSeleccionado}
-            onChange={setIdUsuarioSeleccionado}
-          />
+          <div className={styles.currentUser} role="status">
+            <span>¿Quién está calificando?</span>
+            <strong>{usuarioActual.nombre}</strong>
+            {usuarioActual.esDemo && <small>Modo demo · usuario {usuarioActual.id}</small>}
+          </div>
 
           <CalificadorEstrellas onCalificar={calificar} enviando={enviando} />
           {enviando && <p className={styles.feedback}>Enviando calificación...</p>}
@@ -156,7 +188,7 @@ function ComunidadPage() {
       <ResenasComunidad
         resenasIniciales={RESENAS_COMUNIDAD}
         usuariosSemilla={USUARIOS_COMUNIDAD}
-        usuarioActual={usuarioSeleccionado}
+        usuarioActual={usuarioActual}
       />
 
      
