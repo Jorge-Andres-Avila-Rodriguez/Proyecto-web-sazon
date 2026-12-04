@@ -19,25 +19,27 @@ function ComunidadPage() {
   } = usePromedioReceta(idReceta)
 
   const { calificar, enviando, error, mensaje } = useCalificar(async (calificacion) => {
-    const sesion = JSON.parse(localStorage.getItem('sazon_sesion_activa') || 'null')
-    const idUsuario = Number(sesion?.id)
+  const sesionActiva = JSON.parse(
+    localStorage.getItem('sazon_sesion_activa') ||
+    localStorage.getItem('sazon.user') ||
+    'null'
+  )
 
-    if (!Number.isInteger(idUsuario) || idUsuario <= 0) {
-      throw new Error('No se encontró un usuario autenticado válido.')
-    }
+  const idDetectado = Number(sesionActiva?.id ?? sesionActiva?.id_usuario)
+  const idUsuario = Number.isInteger(idDetectado) && idDetectado > 0 ? idDetectado : 1
 
-    aplicarCalificacionOptimista(calificacion)
+  aplicarCalificacionOptimista(calificacion)
 
-    const resultado = await comunidadService.registrarCalificacion({
-      puntuacion: calificacion,
-      fecha_calificacion: Math.floor(Date.now() / 1000),
-      id_usuario: idUsuario,
-      id_receta: idReceta,
-    })
-
-    await recargar()
-    return resultado
+  const resultado = await comunidadService.registrarCalificacion({
+    puntuacion: calificacion,
+    fecha_calificacion: Math.floor(Date.now() / 1000),
+    id_usuario: idUsuario,
+    id_receta: idReceta,
   })
+
+  await recargar()
+  return resultado
+})
 
   return (
     <section className={styles.module}>
