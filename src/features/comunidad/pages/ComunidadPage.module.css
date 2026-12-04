@@ -153,6 +153,25 @@
   font-size: var(--text-xs);
 }
 
+.currentUser {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-main);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.currentUser strong {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.currentUser small {
+  color: var(--color-primary);
+}
+
 .panelNote {
   margin-top: auto;
   color: var(--color-text-muted);
