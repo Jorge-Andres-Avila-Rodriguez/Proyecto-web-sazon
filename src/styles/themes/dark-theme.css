@@ -1,0 +1,71 @@
+:root[data-theme='dark'] main section[aria-labelledby='resumen-titulo'],
+:root[data-theme='dark'] main section[aria-labelledby='calificador-titulo'],
+:root[data-theme='dark'] main section[aria-labelledby='resenas-titulo'],
+:root[data-theme='dark'] main section[aria-labelledby='semilla-titulo'] {
+  background-color: var(--color-surface);
+  background-color: color-mix(in srgb, var(--color-bg-main) 60%, black);
+  border-color: color-mix(in srgb, var(--color-bg-main) 70%, var(--color-primary-light));
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] main > section > article {
+  background-color: var(--color-surface);
+  background-color: color-mix(in srgb, var(--color-bg-main) 60%, black);
+  border-color: color-mix(in srgb, var(--color-bg-main) 70%, var(--color-primary-light));
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] main > section > article h1,
+:root[data-theme='dark'] main section[aria-labelledby] h2 {
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] main > section > article > div > div:first-child > span:first-child {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-primary-light);
+}
+
+:root[data-theme='dark'] main > section > article button {
+  border-color: var(--color-bg-secondary);
+  color: var(--color-primary-light);
+}
+
+:root[data-theme='dark'] main section[aria-label^='Promedio'],
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] {
+  background-color: var(--color-bg-secondary);
+  background-color: color-mix(in srgb, var(--color-bg-main) 72%, var(--color-surface));
+  border: 1px solid var(--color-bg-secondary);
+}
+
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] {
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+:root[data-theme='dark'] main section[aria-label^='Promedio'] strong {
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] main section[aria-label^='Promedio'] > div:last-child > div > div > div {
+  background-color: var(--color-support-yellow);
+}
+
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] button[aria-label*='estrella'] {
+  color: var(--color-text-muted);
+}
+
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] button[aria-label*='estrella']:hover,
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] button[aria-pressed='true'] {
+  color: var(--color-support-yellow);
+}
+
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] > div:last-child button {
+  border: 1px solid var(--color-bg-secondary);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+:root[data-theme='dark'] main section[aria-label='Calificar receta'] > div:last-child button:first-child {
+  background-color: transparent;
+  color: var(--color-primary-light);
+}
