@@ -29,8 +29,9 @@ export const comunidadService = {
       if (filtrados.length > 0) {
         return formatearResumen(filtrados)
       }
-    } catch {
-     
+    } catch (error) {
+      console.error('Error consultando calificaciones', error)
+      throw error
     }
 
     const valoracionesSemilla = VALORACIONES_COMUNIDAD.filter(
