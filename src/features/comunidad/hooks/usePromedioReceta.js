@@ -15,7 +15,10 @@ export const usePromedioReceta = (idReceta) => {
       const respuesta = await comunidadService.obtenerPromedioReceta(idReceta)
       return Array.isArray(respuesta) ? formatearResumen(respuesta) : respuesta
     } catch (err) {
-      throw new Error(err?.message || 'No se pudo cargar el promedio de valoraciones.')
+      throw new Error(
+        err?.message || 'No se pudo cargar el promedio de valoraciones.',
+        { cause: err },
+      )
     }
   }, [idReceta])
 
