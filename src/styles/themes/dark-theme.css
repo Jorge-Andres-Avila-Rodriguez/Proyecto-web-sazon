@@ -8,24 +8,27 @@
   color: var(--color-text);
 }
 
-:root[data-theme='dark'] main > section > article {
+:root[data-theme='dark'] main > section > article:has(> img[alt='Preparación de ingredientes frescos para una receta']) {
   background-color: var(--color-surface);
   background-color: color-mix(in srgb, var(--color-bg-main) 60%, black);
   border-color: color-mix(in srgb, var(--color-bg-main) 70%, var(--color-primary-light));
   color: var(--color-text);
 }
 
-:root[data-theme='dark'] main > section > article h1,
-:root[data-theme='dark'] main section[aria-labelledby] h2 {
+:root[data-theme='dark'] main > section > article:has(> img[alt='Preparación de ingredientes frescos para una receta']) h1,
+:root[data-theme='dark'] main section[aria-labelledby='resumen-titulo'] h2,
+:root[data-theme='dark'] main section[aria-labelledby='calificador-titulo'] h2,
+:root[data-theme='dark'] main section[aria-labelledby='resenas-titulo'] h2,
+:root[data-theme='dark'] main section[aria-labelledby='semilla-titulo'] h2 {
   color: var(--color-text);
 }
 
-:root[data-theme='dark'] main > section > article > div > div:first-child > span:first-child {
+:root[data-theme='dark'] main > section > article:has(> img[alt='Preparación de ingredientes frescos para una receta']) > div > div:first-child > span:first-child {
   background-color: var(--color-bg-secondary);
   color: var(--color-primary-light);
 }
 
-:root[data-theme='dark'] main > section > article button {
+:root[data-theme='dark'] main > section > article:has(> img[alt='Preparación de ingredientes frescos para una receta']) button {
   border-color: var(--color-bg-secondary);
   color: var(--color-primary-light);
 }
