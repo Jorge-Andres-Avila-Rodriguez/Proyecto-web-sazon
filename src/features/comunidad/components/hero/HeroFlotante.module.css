@@ -1,0 +1,34 @@
+.lienzo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-hero-bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-hero-bg) 45%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+.creditos {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  text-align: right;
+  bottom: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  color: color-mix(in srgb, var(--color-sidebar-text) 55%, transparent);
+  transition: color var(--transition-fast);
+}
+
+.creditos:hover,
+.creditos:focus-visible {
+  color: var(--color-sidebar-text);
+}
