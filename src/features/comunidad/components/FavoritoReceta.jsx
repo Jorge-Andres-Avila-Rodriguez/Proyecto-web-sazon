@@ -2,11 +2,6 @@ import BotonFavorito from '@/features/comunidad/components/BotonFavorito'
 import { useFavorito } from '@/features/comunidad/hooks/useFavorito'
 import styles from './FavoritoReceta.module.css'
 
-/**
- * Conecta el botón visual (HU 6.3.1) con el hook useFavorito (HU 6.3.2)
- * y muestra el error de forma accesible.
- * @param {{ idReceta: string, compacto?: boolean }} props
- */
 function FavoritoReceta({ idReceta, compacto = false }) {
   const { esFavorito, alternar, pendiente, error } = useFavorito(idReceta)
 

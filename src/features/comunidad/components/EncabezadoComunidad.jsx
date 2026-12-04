@@ -2,12 +2,6 @@ import Modelos3D from '@/features/comunidad/components/hero/Modelos3D'
 import { IconoPersonas } from '@/features/comunidad/components/Iconos'
 import styles from './EncabezadoComunidad.module.css'
 
-/**
- * Header verde compartido por todas las vistas de Comunidad (Célula 6),
- * con los modelos 3D flotando de fondo.
- * `accion` se ubica en la esquina superior derecha (ej. el botón Guardar de la HU 6.3.1).
- * @param {{ etiqueta?: string, icono?: JSX.Element, titulo: string, descripcion?: string, aside?: JSX.Element, accion?: JSX.Element, children?: JSX.Element }} props
- */
 function EncabezadoComunidad({
   etiqueta = 'Sa·zón · Comunidad',
   icono = <IconoPersonas tamano={14} />,
@@ -41,7 +35,6 @@ function EncabezadoComunidad({
   )
 }
 
-/** Panel translúcido de la derecha del header, con un número destacado. */
 export function PanelDato({ valor, titulo, detalle }) {
   return (
     <div className={styles['panel-dato']}>

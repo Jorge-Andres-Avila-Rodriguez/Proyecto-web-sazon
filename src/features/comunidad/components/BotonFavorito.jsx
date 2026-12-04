@@ -1,11 +1,6 @@
 import { IconoCorazon } from '@/features/comunidad/components/Iconos'
 import styles from './BotonFavorito.module.css'
 
-/**
- * HU 6.3.1: botón "Guardar". Componente visual desacoplado del servicio:
- * el estado llega por props y el clic se delega en `onToggle`.
- * @param {{ esFavorito: boolean, onToggle: () => void, deshabilitado?: boolean, compacto?: boolean }} props
- */
 function BotonFavorito({ esFavorito = false, onToggle, deshabilitado = false, compacto = false }) {
   const clases = [
     styles['comunidad-btn-favorito'],

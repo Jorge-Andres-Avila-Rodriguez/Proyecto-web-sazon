@@ -1,4 +1,3 @@
-// Íconos SVG en línea de la célula (sin dependencias externas). Heredan `currentColor`.
 
 function Icono({ children, tamano = 18, relleno = 'none', titulo }) {
   return (
