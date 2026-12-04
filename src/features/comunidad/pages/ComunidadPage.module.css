@@ -1,16 +1,9 @@
 .module {
   display: grid;
-  gap: var(--space-sm);
+  gap: 2.25rem;
 }
 
-.module > p {
-  color: var(--color-text-muted);
-}
-
-.placeholderCard {
-  margin-top: var(--space-sm);
-  background: var(--color-surface);
-  border: 1px dashed color-mix(in srgb, var(--color-text-muted) 45%, transparent);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
+.seccion {
+  display: grid;
+  gap: 1.25rem;
 }

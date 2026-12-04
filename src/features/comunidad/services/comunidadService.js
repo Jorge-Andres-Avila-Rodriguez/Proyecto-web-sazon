@@ -1,24 +1,17 @@
 import axiosClient, { TOKEN_KEY, USER_KEY } from '@/core/api/axiosClient'
 
-// ===== INICIO ZONA G6-FAV (Johann) =====
-
-// Recurso MockAPI de favoritos: cada registro es { id, idUsuario, idReceta }.
 const RECURSO_FAVORITOS = '/favoritos'
 
-// La sesión demo no trae id de usuario: se asocia al usuario semilla 1.
 const ID_USUARIO_DEMO = '1'
 
-// Espera simulada en modo local para que la UI muestre su estado "pendiente".
-const LATENCIA_LOCAL_MS = 350
+const LATENCIA_LOCAL_MS = import.meta.env.MODE === 'test' ? 0 : 350
 
-// Mientras no exista VITE_API_URL los favoritos viven en memoria: idUsuario -> Set de idReceta.
 const favoritosLocales = new Map()
 
 const usaModoLocal = () => !import.meta.env.VITE_API_URL
 
 const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms))
 
-/** ID del usuario autenticado, leído de la sesión que guarda AuthContext. */
 function obtenerIdUsuarioActual() {
   try {
     const usuario = JSON.parse(localStorage.getItem(USER_KEY) ?? 'null')
@@ -28,10 +21,6 @@ function obtenerIdUsuarioActual() {
   }
 }
 
-/**
- * En modo local se replican los dos fallos que pide la HU 6.3.2:
- * sin conexión o sin sesión. Con backend real los produce axios.
- */
 function verificarConexionYSesion() {
   if (!navigator.onLine) throw new Error('Sin conexión a internet')
   if (!localStorage.getItem(TOKEN_KEY)) throw new Error('La sesión expiró')
@@ -43,7 +32,23 @@ const favoritosDe = (idUsuario) => {
 }
 
 const zonaFavoritos = {
-  /** Indica si la receta está guardada por el usuario de la sesión. */
+  async listarFavoritos() {
+    const idUsuario = obtenerIdUsuarioActual()
+
+    if (usaModoLocal()) {
+      await esperar(LATENCIA_LOCAL_MS)
+      return [...favoritosDe(idUsuario)]
+    }
+
+    try {
+      const { data } = await axiosClient.get(RECURSO_FAVORITOS, { params: { idUsuario } })
+      return data.map((registro) => String(registro.idReceta))
+    } catch (error) {
+      console.error('Error consultando favoritos', error)
+      throw error
+    }
+  },
+
   async esFavorito(idReceta) {
     const idUsuario = obtenerIdUsuarioActual()
 
@@ -62,10 +67,6 @@ const zonaFavoritos = {
     }
   },
 
-  /**
-   * Guarda la receta si no estaba en favoritos o la quita si ya estaba.
-   * @returns {Promise<{ idReceta: string, esFavorito: boolean }>} estado final confirmado
-   */
   async alternarFavorito(idReceta) {
     const idUsuario = obtenerIdUsuarioActual()
     const id = String(idReceta)
@@ -98,7 +99,9 @@ const zonaFavoritos = {
   },
 }
 
-// ===== FIN ZONA G6-FAV =====
+export function reiniciarFavoritosLocales() {
+  favoritosLocales.clear()
+}
 
 export const comunidadService = {
   async getPublicaciones(params = {}) {

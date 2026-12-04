@@ -1,0 +1,10 @@
+.pagina {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.volver {
+  width: fit-content;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
